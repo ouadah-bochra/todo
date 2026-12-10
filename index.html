@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ليستة المهام</title>
+  <script>
+    // نطبّق الثيم قبل ما يتلوى الصفحة باش ما يكونش وميض
+    (function () {
+      try {
+        var stored = localStorage.getItem("todo.theme.v1");
+        var systemDark =
+          window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (stored === "dark" || (stored === null && systemDark)) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {
+        /* ما نديرو والو */
+      }
+    })();
+  </script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg1: #fbfcf8;
+      --bg2: #f3f5ee;
+      --card: #ffffff;
+      --ink: #2a3128;
+      --muted: #8b9487;
+      --line: #e7eae2;
+      --accent: #6b7d3a;
+      --accent-dark: #576630;
+      --accent-soft: #f1f4e6;
+      --danger: #c0666b;
+      --danger-soft: #fbeeee;
+      --surface: #fbfcf9;
+      --surface-hover: #ffffff;
+      --hover-border: #dde2d4;
+      --chip: #ffffff;
+      --filters-bg: #f2f4ee;
+      --check-border: #cbd2c2;
+      --progress-bg: #eff1e9;
+      --placeholder: #a9b2a1;
+      --del: #b2bbaa;
+      --date: #9aa392;
+      --on-accent: #ffffff;
+      --ring: 107, 125, 58;
+      --shadow: rgba(38, 49, 58, 0.08);
+      --shadow-soft: rgba(38, 49, 58, 0.04);
+      --chip-shadow: rgba(38, 49, 58, 0.08);
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --bg1: #181c14;
+      --bg2: #0f120c;
+      --card: #1e231a;
+      --ink: #e8ebdf;
+      --muted: #9ba392;
+      --line: #2e3528;
+      --accent: #a8bd72;
+      --accent-dark: #b9cd85;
+      --accent-soft: #2a3122;
+      --danger: #e19a9d;
+      --danger-soft: #3a2526;
+      --surface: #23291d;
+      --surface-hover: #2b3223;
+      --hover-border: #3c4533;
+      --chip: #343c2b;
+      --filters-bg: #191d15;
+      --check-border: #4b5541;
+      --progress-bg: #2a3122;
+      --placeholder: #717a68;
+      --del: #7f8976;
+      --date: #8e9786;
+      --on-accent: #1c2116;
+      --ring: 168, 189, 114;
+      --shadow: rgba(0, 0, 0, 0.55);
+      --shadow-soft: rgba(0, 0, 0, 0.3);
+      --chip-shadow: rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      height: 100%;
+      background-color: var(--bg2);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 32px 16px 64px;
+      font-family: system-ui, "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--bg1), var(--bg2));
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      transition: background 0.25s ease;
+    }
+
+    .app {
+      position: relative;
+      width: 100%;
+      max-width: 560px;
+      background-color: var(--card);
+      border-radius: 20px;
+      padding: 26px 26px 20px;
+      box-shadow: 0 10px 40px var(--shadow), 0 2px 8px var(--shadow-soft);
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* ---------- Theme toggle ---------- */
+    .theme-toggle {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      font-size: 1.05rem;
+      line-height: 1;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .theme-toggle:hover {
+      background: var(--surface-hover);
+      border-color: var(--hover-border);
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.94);
+    }
+
+    .theme-toggle:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(var(--ring), 0.25);
+    }
+
+    /* ---------- Header ---------- */
+    .app-head h1 {
+      margin: 0 0 4px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+    }
+
+    .app-head .sub {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ---------- Add form ---------- */
+    .add-form {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .add-form input {
+      flex: 1;
+      min-width: 0;
+      padding: 13px 15px;
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    }
+
+    .add-form input::placeholder {
+      color: var(--placeholder);
+    }
+
+    .add-form input:focus {
+      outline: none;
+      background: var(--surface-hover);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(var(--ring), 0.16);
+    }
+
+    .btn-add {
+      flex: 0 0 auto;
+      padding: 0 22px;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--on-accent);
+      background: var(--accent);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s, opacity 0.15s;
+    }
+
+    .btn-add:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-add:active {
+      transform: scale(0.98);
+    }
+
+    .btn-add:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      background: var(--accent);
+    }
+
+    /* ---------- Filters ---------- */
+    .filters {
+      display: flex;
+      gap: 4px;
+      padding: 5px;
+      margin: 18px 0 14px;
+      background: var(--filters-bg);
+      border-radius: 12px;
+    }
+
+    .filter {
+      flex: 1;
+      padding: 9px 6px;
+      font: inherit;
+      font-size: 0.87rem;
+      color: var(--muted);
+      background: transparent;
+      border: none;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+      white-space: nowrap;
+    }
+
+    .filter:hover {
+      color: var(--ink);
+    }
+
+    .filter.is-active {
+      color: var(--ink);
+      font-weight: 600;
+      background: var(--chip);
+      box-shadow: 0 1px 4px var(--chip-shadow);
+    }
+
+    /* ---------- List ---------- */
+    .list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 11px 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      animation: pop 0.18s ease both;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .item:hover {
+      background: var(--surface-hover);
+      border-color: var(--hover-border);
+    }
+
+    .item.is-out {
+      animation: out 0.17s ease forwards;
+      pointer-events: none;
+    }
+
+    @keyframes pop {
+      from {
+        opacity: 0;
+        transform: translateY(5px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @keyframes out {
+      to {
+        opacity: 0;
+        transform: translateX(-14px) scale(0.98);
+      }
+    }
+
+    /* ---------- Custom checkbox ---------- */
+    .check {
+      position: relative;
+      flex: 0 0 auto;
+      width: 22px;
+      height: 22px;
+      cursor: pointer;
+    }
+
+    .check input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .box {
+      display: grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      background: var(--surface-hover);
+      border: 2px solid var(--check-border);
+      border-radius: 7px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .box::after {
+      content: "";
+      width: 10px;
+      height: 6px;
+      margin-top: -2px;
+      border-left: 2.5px solid var(--on-accent);
+      border-bottom: 2.5px solid var(--on-accent);
+      transform: rotate(-45deg) scale(0);
+      transform-origin: center;
+      transition: transform 0.15s ease;
+    }
+
+    .check input:checked + .box {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .check input:checked + .box::after {
+      transform: rotate(-45deg) scale(1);
+    }
+
+    .check input:focus-visible + .box {
+      box-shadow: 0 0 0 3px rgba(var(--ring), 0.22);
+    }
+
+    /* ---------- Item text & delete ---------- */
+    .content {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .text {
+      font-size: 0.95rem;
+      line-height: 1.5;
+      word-break: break-word;
+      transition: color 0.15s, opacity 0.15s;
+    }
+
+    .date {
+      font-size: 0.72rem;
+      line-height: 1.4;
+      color: var(--date);
+      letter-spacing: 0.2px;
+    }
+
+    .item.is-done .text {
+      color: var(--muted);
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+      opacity: 0.85;
+    }
+
+    .item.is-done .date {
+      opacity: 0.75;
+    }
+
+    .del {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 32px;
+      height: 32px;
+      padding: 0;
+      color: var(--del);
+      background: transparent;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .del:hover {
+      color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    /* ---------- Empty state ---------- */
+    .empty {
+      margin: 0;
+      padding: 26px 10px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* ---------- Footer ---------- */
+    .progress {
+      height: 5px;
+      margin-top: 16px;
+      overflow: hidden;
+      background: var(--progress-bg);
+      border-radius: 99px;
+    }
+
+    .progress span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: var(--accent);
+      border-radius: inherit;
+      transition: width 0.3s ease;
+    }
+
+    .app-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+    }
+
+    .counter {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .link-btn {
+      padding: 4px 2px;
+      font: inherit;
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: none;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: underline;
+      text-decoration-color: transparent;
+      text-underline-offset: 3px;
+      transition: color 0.15s, text-decoration-color 0.15s;
+    }
+
+    .link-btn:hover:not(:disabled) {
+      color: var(--danger);
+      text-decoration-color: currentColor;
+    }
+
+    .link-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* ---------- Focus rings ---------- */
+    .filter:focus-visible,
+    .btn-add:focus-visible,
+    .del:focus-visible,
+    .link-btn:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(var(--ring), 0.25);
+    }
+
+    /* ---------- Mobile ---------- */
+    @media (max-width: 480px) {
+      body {
+        padding: 12px 10px 32px;
+      }
+
+      .app {
+        padding: 18px 14px 16px;
+        border-radius: 16px;
+      }
+
+      .theme-toggle {
+        top: 12px;
+        left: 12px;
+        width: 34px;
+        height: 34px;
+        font-size: 0.95rem;
+      }
+
+      .app-head h1 {
+        font-size: 1.2rem;
+      }
+
+      .add-form {
+        gap: 8px;
+      }
+
+      .add-form input {
+        padding: 12px 13px;
+        font-size: 0.9rem;
+      }
+
+      .btn-add {
+        padding: 0 16px;
+        font-size: 0.9rem;
+      }
+
+      .filter {
+        font-size: 0.8rem;
+        padding: 9px 4px;
+      }
+
+      .text {
+        font-size: 0.9rem;
+      }
+
+      .date {
+        font-size: 0.7rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <button
+      id="themeToggle"
+      class="theme-toggle"
+      type="button"
+      aria-label="بدّل للثيم الليلي"
+      aria-pressed="false"
+      title="الثيم الليلي"
+    >🌙</button>
+
+    <header class="app-head">
+      <h1>ليستة المهام</h1>
+      <p class="sub">نظّم نهارك، خطوة بخطوة.</p>
+    </header>
+
+    <form id="addForm" class="add-form" autocomplete="off">
+      <input
+        id="taskInput"
+        type="text"
+        maxlength="200"
+        placeholder="شنو باقي عندك تدير؟"
+        aria-label="مهمة جديدة"
+      />
+      <button id="addBtn" type="submit" class="btn-add" disabled>زيد</button>
+    </form>
+
+    <div class="filters" role="group" aria-label="فلترة المهام">
+      <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">الكل</button>
+      <button type="button" class="filter" data-filter="active" aria-pressed="false">غير المكتملة</button>
+      <button type="button" class="filter" data-filter="done" aria-pressed="false">المكتملة</button>
+    </div>
+
+    <ul id="list" class="list" aria-label="المهام"></ul>
+    <p id="empty" class="empty" hidden></p>
+
+    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+    <footer class="app-foot">
+      <span id="counter" class="counter" aria-live="polite">ما كاين حتى مهمة</span>
+      <button id="clearDone" type="button" class="link-btn" disabled>امسح المكتملة</button>
+    </footer>
+  </main>
+
+  <script>
+    "use strict";
+
+    const STORAGE_KEY = "todo.tasks.v1";
+    const THEME_KEY = "todo.theme.v1";
+
+    const els = {
+      form: document.getElementById("addForm"),
+      input: document.getElementById("taskInput"),
+      addBtn: document.getElementById("addBtn"),
+      list: document.getElementById("list"),
+      empty: document.getElementById("empty"),
+      counter: document.getElementById("counter"),
+      bar: document.getElementById("bar"),
+      clearDone: document.getElementById("clearDone"),
+      themeToggle: document.getElementById("themeToggle"),
+      filters: Array.from(document.querySelectorAll(".filter")),
+    };
+
+    const EMPTY_MESSAGE = {
+      all: "ما كاين حتى مهمة دابا. زيد وحدة باش تبدا 👌",
+      active: "ما كاين حتى مهمة غير مكتملة — مزيان عليك! 🎉",
+      done: "ما كاين حتى مهمة مكتملة حتى دابا.",
+    };
+
+    const TRASH_ICON =
+      '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" ' +
+      'stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+      '<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/>' +
+      '<path d="M10 11v5"/><path d="M14 11v5"/></svg>';
+
+    let migrationNeeded = false;
+    let tasks = loadTasks();
+    let filter = "all";
+
+    /* ---------------- Storage ---------------- */
+
+    function loadTasks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return [];
+        const data = JSON.parse(raw);
+        if (!Array.isArray(data)) return [];
+        return data
+          .filter((t) => t && typeof t.text === "string" && t.text.trim() !== "")
+          .map((t) => {
+            const hasDate = typeof t.createdAt === "number" && isFinite(t.createdAt);
+            if (!hasDate) migrationNeeded = true;
+            return {
+              id: typeof t.id === "string" && t.id ? t.id : uid(),
+              text: t.text.trim(),
+              done: !!t.done,
+              createdAt: hasDate ? t.createdAt : Date.now(),
+            };
+          });
+      } catch (err) {
+        console.warn("ما قدرتش نقرا المهام المحفوظة:", err);
+        return [];
+      }
+    }
+
+    // المهام القديمة اللي ما كانش عندها تاريخ، كنعطيوهوم تاريخ اليوم ونحفظوهم
+    if (migrationNeeded) saveTasks();
+
+    function saveTasks() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+      } catch (err) {
+        console.warn("ما قدرتش نحفظ المهام:", err);
+      }
+    }
+
+    /* ---------------- Helpers ---------------- */
+
+    function uid() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+      return "t-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 9);
+    }
+
+    function formatDate(timestamp) {
+      const d = new Date(timestamp);
+      if (isNaN(d.getTime())) return "";
+      const day = String(d.getDate()).padStart(2, "0");
+      const month = String(d.getMonth() + 1).padStart(2, "0");
+      return day + "/" + month + "/" + d.getFullYear();
+    }
+
+    /* ---------------- Theme ---------------- */
+
+    function isDarkTheme() {
+      return document.documentElement.getAttribute("data-theme") === "dark";
+    }
+
+    function applyTheme(theme) {
+      const dark = theme === "dark";
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      els.themeToggle.textContent = dark ? "☀️" : "🌙";
+      els.themeToggle.setAttribute(
+        "aria-label",
+        dark ? "بدّل للثيم النهاري" : "بدّل للثيم الليلي"
+      );
+      els.themeToggle.setAttribute("aria-pressed", String(dark));
+      els.themeToggle.title = dark ? "الثيم النهاري" : "الثيم الليلي";
+    }
+
+    function visibleTasks() {
+      if (filter === "active") return tasks.filter((t) => !t.done);
+      if (filter === "done") return tasks.filter((t) => t.done);
+      return tasks;
+    }
+
+    function remainingCount() {
+      return tasks.reduce((n, t) => n + (t.done ? 0 : 1), 0);
+    }
+
+    function counterText(remaining) {
+      if (tasks.length === 0) return "ما كاين حتى مهمة";
+      if (remaining === 0) return "كلشي سالا 🎉";
+      if (remaining === 1) return "باقية مهمة وحدة";
+      if (remaining === 2) return "باقيين جوج مهام";
+      return "باقي " + remaining + " مهام";
+    }
+
+    function syncAddButton() {
+      els.addBtn.disabled = els.input.value.trim() === "";
+    }
+
+    function highlightFilters() {
+      els.filters.forEach((btn) => {
+        const active = btn.dataset.filter === filter;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+    }
+
+    function updateFooter() {
+      const remaining = remainingCount();
+      els.counter.textContent = counterText(remaining);
+
+      const total = tasks.length;
+      const done = total - remaining;
+      els.bar.style.width = total ? (done / total) * 100 + "%" : "0%";
+
+      els.clearDone.disabled = done === 0;
+    }
+
+    /* ---------------- Rendering ---------------- */
+
+    function createItem(task) {
+      const li = document.createElement("li");
+      li.className = "item" + (task.done ? " is-done" : "");
+      li.dataset.id = task.id;
+
+      const label = document.createElement("label");
+      label.className = "check";
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.checked = task.done;
+      checkbox.dataset.action = "toggle";
+      checkbox.setAttribute("aria-label", "علّم المهمة كمكتملة");
+
+      const box = document.createElement("span");
+      box.className = "box";
+      box.setAttribute("aria-hidden", "true");
+
+      label.append(checkbox, box);
+
+      const content = document.createElement("span");
+      content.className = "content";
+
+      const text = document.createElement("span");
+      text.className = "text";
+      text.textContent = task.text;
+
+      const date = document.createElement("time");
+      date.className = "date";
+      const created = new Date(task.createdAt);
+      if (!isNaN(created.getTime())) {
+        date.dateTime = created.toISOString();
+        date.textContent = formatDate(task.createdAt);
+      }
+
+      content.append(text, date);
+
+      const del = document.createElement("button");
+      del.type = "button";
+      del.className = "del";
+      del.dataset.action = "delete";
+      del.setAttribute("aria-label", "امسح المهمة");
+      del.innerHTML = TRASH_ICON;
+
+      li.append(label, content, del);
+      return li;
+    }
+
+    function render() {
+      const visible = visibleTasks();
+      const frag = document.createDocumentFragment();
+
+      visible.forEach((task) => frag.appendChild(createItem(task)));
+
+      els.list.replaceChildren(frag);
+
+      els.empty.hidden = visible.length !== 0;
+      els.empty.textContent = EMPTY_MESSAGE[filter];
+
+      highlightFilters();
+      updateFooter();
+    }
+
+    /* ---------------- Actions ---------------- */
+
+    function addTask(rawText) {
+      const text = rawText.trim().replace(/\s+/g, " ");
+      if (!text) return;
+
+      tasks.unshift({ id: uid(), text: text, done: false, createdAt: Date.now() });
+
+      // إلا كنتي ففلتر "المكتملة"، رجع لـ"الكل" باش تشوف المهمة الجديدة
+      if (filter === "done") filter = "all";
+
+      saveTasks();
+      render();
+    }
+
+    function toggleTask(id) {
+      const task = tasks.find((t) => t.id === id);
+      if (!task) return;
+
+      task.done = !task.done;
+      saveTasks();
+
+      // فـ"الكل" كنبدلو غير العنصر بلا ما نعاودو نرندريو كامل الليستة
+      if (filter === "all") {
+        const li = els.list.querySelector('.item[data-id="' + CSS.escape(id) + '"]');
+        if (li) li.classList.toggle("is-done", task.done);
+        updateFooter();
+        return;
+      }
+
+      render();
+    }
+
+    function deleteTask(id) {
+      const li = els.list.querySelector('.item[data-id="' + CSS.escape(id) + '"]');
+      if (li) li.classList.add("is-out");
+
+      window.setTimeout(() => {
+        tasks = tasks.filter((t) => t.id !== id);
+        saveTasks();
+        render();
+      }, 170);
+    }
+
+    /* ---------------- Events ---------------- */
+
+    els.form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      addTask(els.input.value);
+      els.input.value = "";
+      syncAddButton();
+      els.input.focus();
+    });
+
+    els.input.addEventListener("input", syncAddButton);
+
+    els.filters.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filter = btn.dataset.filter;
+        render();
+      });
+    });
+
+    els.list.addEventListener("change", (event) => {
+      const checkbox = event.target.closest('input[type="checkbox"][data-action="toggle"]');
+      if (!checkbox) return;
+      const li = checkbox.closest(".item");
+      if (li) toggleTask(li.dataset.id);
+    });
+
+    els.list.addEventListener("click", (event) => {
+      const del = event.target.closest('[data-action="delete"]');
+      if (!del) return;
+      const li = del.closest(".item");
+      if (li) deleteTask(li.dataset.id);
+    });
+
+    els.clearDone.addEventListener("click", () => {
+      if (remainingCount() === tasks.length) return;
+      if (!window.confirm("واش متأكد بغيت تمسح كامل المهام المكتملة؟")) return;
+      tasks = tasks.filter((t) => !t.done);
+      saveTasks();
+      render();
+    });
+
+    els.themeToggle.addEventListener("click", () => {
+      const next = isDarkTheme() ? "light" : "dark";
+      applyTheme(next);
+      try {
+        localStorage.setItem(THEME_KEY, next);
+      } catch (err) {
+        console.warn("ما قدرتش نحفظ الثيم:", err);
+      }
+    });
+
+    // عاود حمّل المهام/الثيم إلا تبدلو فـ تاب آخر
+    window.addEventListener("storage", (event) => {
+      if (event.key === THEME_KEY) {
+        applyTheme(event.newValue === "dark" ? "dark" : "light");
+        return;
+      }
+      if (event.key !== STORAGE_KEY) return;
+      tasks = loadTasks();
+      render();
+    });
+
+    /* ---------------- Init ---------------- */
+
+    applyTheme(isDarkTheme() ? "dark" : "light");
+    syncAddButton();
+    render();
+    els.input.focus();
+  </script>
+</body>
+</html>
