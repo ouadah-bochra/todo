@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ليستة المهام</title>
+  <title>Bochra’s To-Do</title>
   <script>
     // نطبّق الثيم قبل ما يتلوى الصفحة باش ما يكونش وميض
     (function () {
@@ -23,79 +23,103 @@
     :root {
       color-scheme: light;
 
-      --bg1: #ffe6f2;
-      --bg2: #e7f3ff;
-      --bg3: #f3e8ff;
-      --glow1: rgba(255, 182, 213, 0.65);
-      --glow2: rgba(165, 216, 255, 0.65);
+      --bg-base1: #fbf6ee;
+      --bg-base2: #f1edff;
+      --bg-base3: #e9f4ff;
+      --mesh-cream: rgba(255, 222, 187, 0.85);
+      --mesh-lav: rgba(206, 194, 255, 0.75);
+      --mesh-sky: rgba(181, 222, 255, 0.85);
+      --mesh-pink: rgba(255, 212, 232, 0.6);
 
-      --card: #ffffff;
-      --ink: #3a2b4d;
-      --muted: #9585a8;
-      --line: #f0e6f9;
+      --ink: #211e2c;
+      --muted: #726c82;
+      --faint: #9a94a8;
+      --line: rgba(33, 30, 44, 0.09);
+      --line-strong: rgba(33, 30, 44, 0.16);
 
-      --pink: #ec4899;
-      --purple: #8b5cf6;
-      --sky: #38bdf8;
-      --accent: #a855f7;
+      --card-bg: rgba(255, 255, 255, 0.55);
+      --card-border: rgba(255, 255, 255, 0.7);
+      --card-shadow: 0 24px 60px rgba(84, 74, 122, 0.14);
 
-      --surface: #fdf9ff;
-      --surface-hover: #ffffff;
-      --hover-border: #e9d8f8;
-      --check-border: #dcc9ef;
-      --progress-bg: #f3e9fb;
-      --placeholder: #b5a6c7;
-      --del: #b9a8c9;
-      --date: #a394b3;
-      --on-accent: #ffffff;
+      --surface: rgba(255, 255, 255, 0.55);
+      --surface-hover: rgba(255, 255, 255, 0.85);
 
-      --danger: #e11d48;
-      --danger-soft: #ffe4ea;
+      --accent: #6f5bd6;
+      --accent-soft: rgba(111, 91, 214, 0.12);
 
-      --grad: linear-gradient(135deg, #db2777 0%, #7c3aed 100%);
-      --ring: 236, 72, 153;
+      --pill-active-bg: #211e2c;
+      --pill-active-text: #ffffff;
+      --badge-bg: rgba(33, 30, 44, 0.06);
+      --badge-text: #726c82;
+      --badge-active-bg: rgba(255, 255, 255, 0.18);
 
-      --shadow: rgba(139, 92, 246, 0.16);
-      --shadow-soft: rgba(139, 92, 246, 0.1);
+      --check-bg: rgba(255, 255, 255, 0.7);
+      --check-border: rgba(33, 30, 44, 0.22);
+      --check-checked-bg: #211e2c;
+      --check-mark: #ffffff;
+
+      --danger: #d24a63;
+      --danger-soft: rgba(210, 74, 99, 0.1);
+
+      --ring-track: rgba(33, 30, 44, 0.08);
+      --ring-fill: var(--accent);
+
+      --shadow: rgba(84, 74, 122, 0.1);
+
+      --toast-bg: #211e2c;
+      --toast-text: #ffffff;
+      --toast-action: #c9beff;
     }
 
     html[data-theme="dark"] {
       color-scheme: dark;
 
-      --bg1: #1b1230;
-      --bg2: #0d1726;
-      --bg3: #241a38;
-      --glow1: rgba(124, 58, 237, 0.35);
-      --glow2: rgba(14, 165, 233, 0.28);
+      --bg-base1: #15121f;
+      --bg-base2: #0f1220;
+      --bg-base3: #131a22;
+      --mesh-cream: rgba(255, 176, 116, 0.16);
+      --mesh-lav: rgba(124, 104, 255, 0.24);
+      --mesh-sky: rgba(70, 150, 255, 0.2);
+      --mesh-pink: rgba(236, 100, 160, 0.14);
 
-      --card: #241a38;
-      --ink: #f2eafc;
-      --muted: #b1a3c7;
-      --line: #3a2b52;
+      --ink: #f0edf8;
+      --muted: #a9a2bd;
+      --faint: #7f7996;
+      --line: rgba(255, 255, 255, 0.09);
+      --line-strong: rgba(255, 255, 255, 0.16);
 
-      --pink: #f472b6;
-      --purple: #a78bfa;
-      --sky: #7dd3fc;
-      --accent: #a78bfa;
+      --card-bg: rgba(28, 25, 43, 0.55);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --card-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
 
-      --surface: #2c2144;
-      --surface-hover: #342750;
-      --hover-border: #4b3967;
-      --check-border: #554271;
-      --progress-bg: #342750;
-      --placeholder: #8072a0;
-      --del: #8e80a6;
-      --date: #a596bb;
-      --on-accent: #ffffff;
+      --surface: rgba(255, 255, 255, 0.045);
+      --surface-hover: rgba(255, 255, 255, 0.08);
 
-      --danger: #fb7185;
-      --danger-soft: #3b2231;
+      --accent: #a291ff;
+      --accent-soft: rgba(162, 145, 255, 0.14);
 
-      --grad: linear-gradient(135deg, #db2777 0%, #7c3aed 100%);
-      --ring: 244, 114, 182;
+      --pill-active-bg: #f0edf8;
+      --pill-active-text: #16131f;
+      --badge-bg: rgba(255, 255, 255, 0.08);
+      --badge-text: #a9a2bd;
+      --badge-active-bg: rgba(22, 19, 31, 0.1);
 
-      --shadow: rgba(0, 0, 0, 0.55);
-      --shadow-soft: rgba(0, 0, 0, 0.3);
+      --check-bg: rgba(255, 255, 255, 0.06);
+      --check-border: rgba(255, 255, 255, 0.25);
+      --check-checked-bg: #f0edf8;
+      --check-mark: #16131f;
+
+      --danger: #ff8fa3;
+      --danger-soft: rgba(255, 143, 163, 0.12);
+
+      --ring-track: rgba(255, 255, 255, 0.1);
+      --ring-fill: var(--accent);
+
+      --shadow: rgba(0, 0, 0, 0.4);
+
+      --toast-bg: #f0edf8;
+      --toast-text: #16131f;
+      --toast-action: #6f5bd6;
     }
 
     * {
@@ -104,7 +128,7 @@
 
     html {
       height: 100%;
-      background-color: var(--bg2);
+      background-color: var(--bg-base2);
     }
 
     body {
@@ -113,36 +137,41 @@
       display: flex;
       justify-content: center;
       align-items: flex-start;
-      padding: 40px 16px 64px;
-      font-family: system-ui, "Segoe UI", Tahoma, "Noto Sans Arabic", "Geeza Pro", Arial,
+      padding: 48px 18px 64px;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
         sans-serif;
       color: var(--ink);
       background:
-        radial-gradient(circle at 10% 0%, var(--glow1), transparent 42%),
-        radial-gradient(circle at 92% 100%, var(--glow2), transparent 45%),
-        linear-gradient(135deg, var(--bg1), var(--bg2) 55%, var(--bg3));
+        radial-gradient(ellipse at 8% 0%, var(--mesh-cream), transparent 45%),
+        radial-gradient(ellipse at 92% 6%, var(--mesh-lav), transparent 42%),
+        radial-gradient(ellipse at 86% 94%, var(--mesh-sky), transparent 45%),
+        radial-gradient(ellipse at 6% 96%, var(--mesh-pink), transparent 40%),
+        linear-gradient(135deg, var(--bg-base1), var(--bg-base2) 55%, var(--bg-base3));
       background-attachment: fixed;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
-      transition: color 0.25s ease;
+      transition: color 0.2s ease;
     }
 
     .app {
       position: relative;
       width: 100%;
-      max-width: 560px;
-      background-color: var(--card);
-      border-radius: 24px;
-      padding: 30px 28px 22px;
-      box-shadow: 0 24px 60px var(--shadow), 0 4px 14px var(--shadow-soft);
-      animation: card-in 0.45s cubic-bezier(0.2, 0.8, 0.3, 1) both;
-      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+      max-width: 600px;
+      padding: 26px 28px 22px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      box-shadow: var(--card-shadow);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      backdrop-filter: blur(22px) saturate(150%);
+      animation: card-in 0.5s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     @keyframes card-in {
       from {
         opacity: 0;
-        transform: translateY(16px) scale(0.98);
+        transform: translateY(16px) scale(0.985);
       }
       to {
         opacity: 1;
@@ -150,29 +179,42 @@
       }
     }
 
-    /* ---------- Theme toggle ---------- */
+    /* ---------- Top bar ---------- */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .today {
+      margin: 0;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
     .theme-toggle {
-      position: absolute;
-      top: 18px;
-      left: 18px;
-      z-index: 2;
       display: grid;
       place-items: center;
-      width: 40px;
-      height: 40px;
+      width: 36px;
+      height: 36px;
       padding: 0;
-      font-size: 1.1rem;
+      font-size: 1rem;
       line-height: 1;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 50%;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
     }
 
     .theme-toggle:hover {
       background: var(--surface-hover);
-      border-color: var(--hover-border);
+      border-color: var(--line-strong);
+      transform: rotate(-12deg);
     }
 
     .theme-toggle:active {
@@ -181,44 +223,95 @@
 
     .theme-toggle:focus-visible {
       outline: none;
-      box-shadow: 0 0 0 3px rgba(var(--ring), 0.25);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
-    /* ---------- Header ---------- */
-    .app-head h1 {
-      margin: 0 0 6px;
-      font-size: 1.5rem;
-      font-weight: 800;
-      letter-spacing: -0.4px;
+    /* ---------- Hero ---------- */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 14px;
     }
 
-    .app-head .emoji {
-      display: inline-block;
-      margin-inline-start: 2px;
-      animation: wiggle 3s ease-in-out infinite;
+    .head-text {
+      min-width: 0;
     }
 
-    @keyframes wiggle {
-      0%,
-      100% {
-        transform: rotate(-8deg) translateY(0);
-      }
-      50% {
-        transform: rotate(10deg) translateY(-3px);
-      }
-    }
-
-    .app-head .sub {
+    .hero h1 {
       margin: 0;
-      font-size: 0.92rem;
+      font-size: clamp(1.9rem, 6vw, 2.7rem);
+      font-weight: 700;
+      letter-spacing: -0.045em;
+      line-height: 1.04;
+    }
+
+    .hero .sub {
+      margin: 8px 0 0;
+      font-size: 0.9rem;
       color: var(--muted);
+    }
+
+    /* ---------- Progress ring ---------- */
+    .ring-wrap {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ring {
+      position: relative;
+      width: 76px;
+      height: 76px;
+    }
+
+    .ring svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: var(--ring-track);
+      stroke-width: 6;
+    }
+
+    .ring-fill {
+      fill: none;
+      stroke: var(--ring-fill);
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-dasharray: 213.628;
+      stroke-dashoffset: 213.628;
+      transition: stroke-dashoffset 0.5s cubic-bezier(0.2, 0.8, 0.3, 1);
+    }
+
+    .ring-percent {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .counter {
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: var(--muted);
+      white-space: nowrap;
     }
 
     /* ---------- Add form ---------- */
     .add-form {
       display: flex;
       gap: 10px;
-      margin-top: 22px;
+      margin-top: 24px;
     }
 
     .add-form input {
@@ -226,52 +319,43 @@
       min-width: 0;
       padding: 13px 16px;
       font: inherit;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: var(--ink);
       background: var(--surface);
-      border: 1.5px solid var(--line);
+      border: 1px solid var(--line);
       border-radius: 14px;
       transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
     }
 
     .add-form input::placeholder {
-      color: var(--placeholder);
+      color: var(--faint);
     }
 
     .add-form input:focus {
       outline: none;
       background: var(--surface-hover);
-      border-color: var(--pink);
-      box-shadow: 0 0 0 4px rgba(var(--ring), 0.15);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
     .btn-add {
       flex: 0 0 auto;
-      padding: 0 24px;
+      padding: 0 22px;
       font: inherit;
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #fff;
-      background-image: linear-gradient(
-        135deg,
-        #db2777 0%,
-        #7c3aed 50%,
-        #db2777 100%
-      );
-      background-size: 200% 200%;
-      background-position: 0% 50%;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--pill-active-text);
+      background: var(--pill-active-bg);
       border: none;
       border-radius: 14px;
-      box-shadow: 0 8px 20px rgba(236, 72, 153, 0.28);
       cursor: pointer;
-      transition: background-position 0.45s ease, transform 0.15s, box-shadow 0.2s,
-        opacity 0.15s;
+      transition: transform 0.18s, box-shadow 0.18s, opacity 0.18s;
     }
 
     .btn-add:hover {
-      background-position: 100% 50%;
-      transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(139, 92, 246, 0.38);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px var(--shadow);
+      opacity: 0.92;
     }
 
     .btn-add:active {
@@ -279,7 +363,7 @@
     }
 
     .btn-add:disabled {
-      opacity: 0.45;
+      opacity: 0.4;
       cursor: not-allowed;
       transform: none;
       box-shadow: none;
@@ -288,107 +372,100 @@
     /* ---------- Filters ---------- */
     .filters {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      margin: 20px 0 16px;
+      margin: 18px 0 12px;
     }
 
     .filter {
-      flex: 1;
-      padding: 10px 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
       font: inherit;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--muted);
       background: var(--surface);
-      border: none;
+      border: 1px solid var(--line);
       border-radius: 999px;
       cursor: pointer;
-      white-space: nowrap;
-      transition: transform 0.15s, box-shadow 0.2s, background-color 0.2s, color 0.2s;
-    }
-
-    .filter[data-filter="all"] {
-      background-color: #f3e8ff;
-      color: #7c3aed;
-    }
-
-    .filter[data-filter="active"] {
-      background-color: #ffe4ef;
-      color: #db2777;
-    }
-
-    .filter[data-filter="done"] {
-      background-color: #e0f2fe;
-      color: #0284c7;
-    }
-
-    html[data-theme="dark"] .filter[data-filter="all"] {
-      background-color: #332750;
-      color: #c4b5fd;
-    }
-
-    html[data-theme="dark"] .filter[data-filter="active"] {
-      background-color: #3a2438;
-      color: #f9a8d4;
-    }
-
-    html[data-theme="dark"] .filter[data-filter="done"] {
-      background-color: #16324a;
-      color: #7dd3fc;
+      transition: color 0.15s, background 0.15s, border-color 0.15s, transform 0.15s;
     }
 
     .filter:hover {
-      transform: translateY(-1px);
+      color: var(--ink);
+      border-color: var(--line-strong);
     }
 
     .filter.is-active {
-      background-image: var(--grad);
-      color: #fff;
-      transform: none;
-      box-shadow: 0 8px 18px rgba(139, 92, 246, 0.35);
+      color: var(--pill-active-text);
+      background: var(--pill-active-bg);
+      border-color: transparent;
     }
 
-    html[data-theme="dark"] .filter.is-active {
-      color: #fff;
+    .filter:active {
+      transform: scale(0.97);
+    }
+
+    .badge {
+      display: inline-grid;
+      place-items: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--badge-text);
+      background: var(--badge-bg);
+      border-radius: 999px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .filter.is-active .badge {
+      color: var(--pill-active-text);
+      background: var(--badge-active-bg);
     }
 
     /* ---------- Search ---------- */
     .search {
       position: relative;
-      margin: 0 0 13px;
+      margin: 0 0 14px;
     }
 
     .search-icon {
       position: absolute;
+      left: 14px;
       top: 50%;
-      right: 15px;
       transform: translateY(-50%);
-      font-size: 0.9rem;
-      opacity: 0.75;
+      width: 16px;
+      height: 16px;
+      color: var(--faint);
       pointer-events: none;
     }
 
     .search input {
       width: 100%;
-      padding: 11px 42px 11px 14px;
+      padding: 11px 14px 11px 40px;
       font: inherit;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       color: var(--ink);
       background: var(--surface);
-      border: 1.5px solid var(--line);
+      border: 1px solid var(--line);
       border-radius: 13px;
       transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
     }
 
     .search input::placeholder {
-      color: var(--placeholder);
+      color: var(--faint);
     }
 
     .search input:focus {
       outline: none;
       background: var(--surface-hover);
-      border-color: var(--pink);
-      box-shadow: 0 0 0 4px rgba(var(--ring), 0.15);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
     .search input::-webkit-search-cancel-button {
@@ -402,7 +479,7 @@
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
 
     .item {
@@ -414,13 +491,13 @@
       border: 1px solid var(--line);
       border-radius: 16px;
       animation: slide-in 0.28s ease both;
-      transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+      transition: background 0.18s, border-color 0.18s, box-shadow 0.18s;
     }
 
     .item:hover {
       background: var(--surface-hover);
-      border-color: var(--hover-border);
-      box-shadow: 0 6px 16px var(--shadow-soft);
+      border-color: var(--line-strong);
+      box-shadow: 0 8px 22px var(--shadow);
     }
 
     .item.is-out {
@@ -442,16 +519,16 @@
     @keyframes out {
       to {
         opacity: 0;
-        transform: translateX(-16px) scale(0.97);
+        transform: translateX(16px) scale(0.97);
       }
     }
 
-    /* ---------- Custom checkbox ---------- */
+    /* ---------- Circular checkbox ---------- */
     .check {
       position: relative;
       flex: 0 0 auto;
-      width: 23px;
-      height: 23px;
+      width: 22px;
+      height: 22px;
       cursor: pointer;
     }
 
@@ -468,45 +545,57 @@
     .box {
       display: grid;
       place-items: center;
-      width: 23px;
-      height: 23px;
-      background: var(--surface-hover);
-      border: 2px solid var(--check-border);
-      border-radius: 8px;
-      transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+      width: 22px;
+      height: 22px;
+      background: var(--check-bg);
+      border: 1.5px solid var(--check-border);
+      border-radius: 50%;
+      transition: background 0.18s, border-color 0.18s, transform 0.18s;
     }
 
     .check:hover .box {
-      border-color: var(--pink);
+      border-color: var(--accent);
     }
 
     .box::after {
       content: "";
-      width: 10px;
-      height: 6px;
+      width: 9px;
+      height: 5px;
       margin-top: -2px;
-      border-left: 2.5px solid var(--on-accent);
-      border-bottom: 2.5px solid var(--on-accent);
+      border-left: 2px solid var(--check-mark);
+      border-bottom: 2px solid var(--check-mark);
       transform: rotate(-45deg) scale(0);
       transform-origin: center;
-      transition: transform 0.15s ease;
+      transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.3, 1);
     }
 
     .check input:checked + .box {
-      background-image: var(--grad);
-      border-color: transparent;
-      box-shadow: 0 4px 10px rgba(236, 72, 153, 0.35);
+      background: var(--check-checked-bg);
+      border-color: var(--check-checked-bg);
+      animation: check-pop 0.25s ease;
     }
 
     .check input:checked + .box::after {
       transform: rotate(-45deg) scale(1);
     }
 
-    .check input:focus-visible + .box {
-      box-shadow: 0 0 0 3px rgba(var(--ring), 0.25);
+    @keyframes check-pop {
+      0% {
+        transform: scale(0.9);
+      }
+      55% {
+        transform: scale(1.1);
+      }
+      100% {
+        transform: scale(1);
+      }
     }
 
-    /* ---------- Item text & delete ---------- */
+    .check input:focus-visible + .box {
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* ---------- Item content ---------- */
     .content {
       flex: 1;
       min-width: 0;
@@ -516,44 +605,51 @@
     }
 
     .text {
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       line-height: 1.5;
       word-break: break-word;
       transition: color 0.15s, opacity 0.15s;
     }
 
     .date {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       line-height: 1.4;
-      color: var(--date);
-      letter-spacing: 0.2px;
+      color: var(--faint);
+      letter-spacing: 0.02em;
     }
 
     .item.is-done .text {
       color: var(--muted);
       text-decoration: line-through;
-      text-decoration-thickness: 1.5px;
-      opacity: 0.85;
+      text-decoration-thickness: 1px;
+      opacity: 0.8;
     }
 
     .item.is-done .date {
-      opacity: 0.7;
+      opacity: 0.6;
     }
 
+    /* ---------- Item actions ---------- */
     .del,
     .edit {
       flex: 0 0 auto;
       display: grid;
       place-items: center;
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       padding: 0;
-      color: var(--del);
+      color: var(--faint);
       background: transparent;
       border: none;
       border-radius: 10px;
       cursor: pointer;
-      transition: color 0.15s, background 0.15s, transform 0.1s;
+      opacity: 0.7;
+      transition: color 0.15s, background 0.15s, opacity 0.15s, transform 0.15s;
+    }
+
+    .item:hover .del,
+    .item:hover .edit {
+      opacity: 1;
     }
 
     .del:hover {
@@ -562,130 +658,79 @@
     }
 
     .edit:hover {
-      color: var(--purple);
-      background: rgba(139, 92, 246, 0.12);
+      color: var(--accent);
+      background: var(--accent-soft);
     }
 
     .del:active,
     .edit:active {
-      transform: scale(0.92);
+      transform: scale(0.9);
     }
 
     .edit-input {
       width: 100%;
-      padding: 3px 8px;
+      padding: 2px 8px;
       font: inherit;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: var(--ink);
       background: var(--surface-hover);
-      border: 1.5px solid var(--pink);
+      border: 1px solid var(--accent);
       border-radius: 8px;
       outline: none;
-      box-shadow: 0 0 0 3px rgba(var(--ring), 0.15);
-    }
-
-    /* ---------- Toast ---------- */
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: 26px;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      max-width: calc(100% - 32px);
-      padding: 11px 16px;
-      font-size: 0.9rem;
-      color: #fff;
-      background: #3a2b4d;
-      border-radius: 999px;
-      box-shadow: 0 14px 34px rgba(58, 43, 77, 0.35);
-      transform: translateX(-50%);
-    }
-
-    .toast[hidden] {
-      display: none;
-    }
-
-    .toast.show {
-      animation: toast-in 0.25s ease both;
-    }
-
-    .toast-undo {
-      padding: 5px 12px;
-      font: inherit;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #f9a8d4;
-      background: rgba(255, 255, 255, 0.12);
-      border: none;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-
-    .toast-undo:hover {
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    @keyframes toast-in {
-      from {
-        opacity: 0;
-        transform: translate(-50%, 14px);
-      }
-      to {
-        opacity: 1;
-        transform: translate(-50%, 0);
-      }
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
 
     /* ---------- Empty state ---------- */
     .empty {
       margin: 0;
-      padding: 30px 12px;
+      padding: 34px 12px;
       text-align: center;
       font-size: 0.92rem;
       color: var(--muted);
     }
 
-    /* ---------- Footer ---------- */
-    .progress {
-      height: 6px;
-      margin-top: 18px;
-      overflow: hidden;
-      background: var(--progress-bg);
-      border-radius: 99px;
+    .empty::before {
+      content: "🫧";
+      display: block;
+      margin-bottom: 10px;
+      font-size: 1.8rem;
     }
 
-    .progress span {
-      display: block;
-      width: 0;
-      height: 100%;
-      background-image: var(--grad);
-      border-radius: inherit;
-      transition: width 0.35s ease;
+    /* ---------- Footer ---------- */
+    .progress {
+      display: none;
     }
 
     .app-foot {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-top: 12px;
+      margin-top: 16px;
       padding-top: 14px;
       border-top: 1px solid var(--line);
     }
 
-    .counter {
-      font-size: 0.88rem;
-      color: var(--muted);
+    .hint {
+      font-size: 0.75rem;
+      color: var(--faint);
+    }
+
+    .hint kbd {
+      padding: 2px 6px;
+      font: inherit;
+      font-size: 0.7rem;
+      border: 1px solid var(--line-strong);
+      border-radius: 6px;
+      background: var(--surface);
     }
 
     .link-btn {
+      margin-left: auto;
       padding: 4px 2px;
       font: inherit;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
+      font-weight: 500;
       color: var(--muted);
       background: none;
       border: none;
@@ -707,6 +752,59 @@
       cursor: not-allowed;
     }
 
+    /* ---------- Toast ---------- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: calc(100% - 32px);
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      color: var(--toast-text);
+      background: var(--toast-bg);
+      border-radius: 999px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
+      transform: translateX(-50%);
+    }
+
+    .toast[hidden] {
+      display: none;
+    }
+
+    .toast.show {
+      animation: toast-in 0.22s ease both;
+    }
+
+    .toast-undo {
+      padding: 4px 2px;
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--toast-action);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    .toast-undo:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes toast-in {
+      from {
+        opacity: 0;
+        transform: translate(-50%, 14px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+
     /* ---------- Focus rings ---------- */
     .filter:focus-visible,
     .btn-add:focus-visible,
@@ -715,30 +813,48 @@
     .link-btn:focus-visible,
     .toast-undo:focus-visible {
       outline: none;
-      box-shadow: 0 0 0 3px rgba(var(--ring), 0.3);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    @media (hover: none) {
+      .del,
+      .edit {
+        opacity: 1;
+      }
     }
 
     /* ---------- Mobile ---------- */
-    @media (max-width: 480px) {
+    @media (max-width: 520px) {
       body {
-        padding: 16px 10px 40px;
+        padding: 20px 12px 40px;
       }
 
       .app {
-        padding: 22px 16px 16px;
-        border-radius: 20px;
+        padding: 20px 16px 16px;
+        border-radius: 22px;
       }
 
-      .theme-toggle {
-        top: 12px;
-        left: 12px;
-        width: 34px;
-        height: 34px;
-        font-size: 0.95rem;
+      .hero {
+        gap: 14px;
+        align-items: flex-start;
       }
 
-      .app-head h1 {
-        font-size: 1.25rem;
+      .hero .sub {
+        margin-top: 6px;
+        font-size: 0.85rem;
+      }
+
+      .ring {
+        width: 64px;
+        height: 64px;
+      }
+
+      .ring-percent {
+        font-size: 0.72rem;
+      }
+
+      .counter {
+        font-size: 0.66rem;
       }
 
       .add-form {
@@ -747,12 +863,12 @@
 
       .add-form input {
         padding: 12px 13px;
-        font-size: 0.9rem;
+        font-size: 0.88rem;
       }
 
       .btn-add {
         padding: 0 16px;
-        font-size: 0.9rem;
+        font-size: 0.86rem;
       }
 
       .filters {
@@ -760,16 +876,21 @@
       }
 
       .filter {
-        font-size: 0.78rem;
-        padding: 9px 4px;
+        padding: 7px 11px;
+        font-size: 0.76rem;
+      }
+
+      .item {
+        gap: 10px;
+        padding: 11px 12px;
       }
 
       .text {
-        font-size: 0.9rem;
+        font-size: 0.88rem;
       }
 
       .date {
-        font-size: 0.7rem;
+        font-size: 0.66rem;
       }
 
       .del,
@@ -780,19 +901,22 @@
       }
 
       .search input {
-        padding: 10px 38px 10px 12px;
+        padding: 10px 12px 10px 36px;
         font-size: 0.85rem;
       }
 
       .search-icon {
-        right: 13px;
-        font-size: 0.85rem;
+        left: 12px;
+      }
+
+      .hint {
+        display: none;
       }
 
       .toast {
         bottom: 16px;
-        padding: 10px 14px;
-        font-size: 0.85rem;
+        padding: 9px 14px;
+        font-size: 0.8rem;
       }
     }
 
@@ -809,18 +933,33 @@
 </head>
 <body>
   <main class="app">
-    <button
-      id="themeToggle"
-      class="theme-toggle"
-      type="button"
-      aria-label="بدّل للثيم الليلي"
-      aria-pressed="false"
-      title="الثيم الليلي"
-    >🌙</button>
+    <div class="topbar">
+      <p id="todayDate" class="today">Thu, Dec 11</p>
+      <button
+        id="themeToggle"
+        class="theme-toggle"
+        type="button"
+        aria-label="Switch to dark mode"
+        aria-pressed="false"
+        title="Dark mode"
+      >🌙</button>
+    </div>
 
-    <header class="app-head">
-      <h1>ليستة المهام <span class="emoji" aria-hidden="true">✨</span></h1>
-      <p class="sub">نظّم نهارك، خطوة بخطوة 🌈</p>
+    <header class="hero">
+      <div class="head-text">
+        <h1>Bochra’s To-Do</h1>
+        <p class="sub">Today, sorted.</p>
+      </div>
+      <div class="ring-wrap">
+        <div id="ring" class="ring" role="img" aria-label="0% of tasks done">
+          <svg viewBox="0 0 80 80" aria-hidden="true">
+            <circle class="ring-track" cx="40" cy="40" r="34"></circle>
+            <circle id="ringFill" class="ring-fill" cx="40" cy="40" r="34"></circle>
+          </svg>
+          <span id="ringPercent" class="ring-percent">0%</span>
+        </div>
+        <span id="counter" class="counter" aria-live="polite">0/0 done</span>
+      </div>
     </header>
 
     <form id="addForm" class="add-form" autocomplete="off">
@@ -828,44 +967,49 @@
         id="taskInput"
         type="text"
         maxlength="200"
-        placeholder="شنو باقي عندك تدير؟"
-        aria-label="مهمة جديدة"
+        dir="auto"
+        placeholder="What needs doing?"
+        aria-label="New task"
       />
-      <button id="addBtn" type="submit" class="btn-add" disabled>زيد</button>
+      <button id="addBtn" type="submit" class="btn-add" disabled>Add</button>
     </form>
 
-    <div class="filters" role="group" aria-label="فلترة المهام">
-      <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">الكل</button>
-      <button type="button" class="filter" data-filter="active" aria-pressed="false">غير المكتملة</button>
-      <button type="button" class="filter" data-filter="done" aria-pressed="false">المكتملة</button>
+    <div class="filters" role="group" aria-label="Filter tasks">
+      <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All <span class="badge" data-count="all">0</span></button>
+      <button type="button" class="filter" data-filter="active" aria-pressed="false">Active <span class="badge" data-count="active">0</span></button>
+      <button type="button" class="filter" data-filter="done" aria-pressed="false">Done <span class="badge" data-count="done">0</span></button>
     </div>
 
     <div class="search">
-      <span class="search-icon" aria-hidden="true">🔍</span>
+      <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle>
+        <path d="m20 20-3.5-3.5"></path>
+      </svg>
       <input
         id="searchInput"
         type="search"
-        placeholder="قلّب على مهمة..."
-        aria-label="بحث فالمهام"
+        dir="auto"
+        placeholder="Search tasks…"
+        aria-label="Search tasks"
         autocomplete="off"
       />
     </div>
 
-    <ul id="list" class="list" aria-label="المهام"></ul>
+    <ul id="list" class="list" aria-label="Tasks"></ul>
     <p id="empty" class="empty" hidden></p>
 
     <div class="progress" aria-hidden="true"><span id="bar"></span></div>
 
     <footer class="app-foot">
-      <span id="counter" class="counter" aria-live="polite">ما كاين حتى مهمة</span>
-      <button id="clearDone" type="button" class="link-btn" disabled>امسح المكتملة</button>
+      <span class="hint">Press <kbd>/</kbd> to search</span>
+      <button id="clearDone" type="button" class="link-btn" disabled>Clear done</button>
     </footer>
-
-    <div id="toast" class="toast" role="status" aria-live="polite" hidden>
-      <span id="toastText">تمسحات المهمة</span>
-      <button id="toastUndo" type="button" class="toast-undo">رجّع</button>
-    </div>
   </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden>
+    <span id="toastText">Task deleted</span>
+    <button id="toastUndo" type="button" class="toast-undo">Undo</button>
+  </div>
 
   <script>
     "use strict";
@@ -885,6 +1029,10 @@
       clearDone: document.getElementById("clearDone"),
       themeToggle: document.getElementById("themeToggle"),
       searchInput: document.getElementById("searchInput"),
+      todayDate: document.getElementById("todayDate"),
+      ring: document.getElementById("ring"),
+      ringFill: document.getElementById("ringFill"),
+      ringPercent: document.getElementById("ringPercent"),
       toast: document.getElementById("toast"),
       toastText: document.getElementById("toastText"),
       toastUndo: document.getElementById("toastUndo"),
@@ -892,9 +1040,9 @@
     };
 
     const EMPTY_MESSAGE = {
-      all: "ما كاين حتى مهمة دابا. زيد وحدة باش تبدا 👌",
-      active: "ما كاين حتى مهمة غير مكتملة — مزيان عليك! 🎉",
-      done: "ما كاين حتى مهمة مكتملة حتى دابا.",
+      all: "Nothing here yet ✨",
+      active: "Nothing here yet ✨",
+      done: "Nothing here yet ✨",
     };
 
     const TRASH_ICON =
@@ -981,9 +1129,7 @@
     function formatDate(timestamp) {
       const d = new Date(timestamp);
       if (isNaN(d.getTime())) return "";
-      const day = String(d.getDate()).padStart(2, "0");
-      const month = String(d.getMonth() + 1).padStart(2, "0");
-      return day + "/" + month + "/" + d.getFullYear();
+      return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
     }
 
     /* ---------------- Theme ---------------- */
@@ -998,10 +1144,10 @@
       els.themeToggle.textContent = dark ? "☀️" : "🌙";
       els.themeToggle.setAttribute(
         "aria-label",
-        dark ? "بدّل للثيم النهاري" : "بدّل للثيم الليلي"
+        dark ? "Switch to light mode" : "Switch to dark mode"
       );
       els.themeToggle.setAttribute("aria-pressed", String(dark));
-      els.themeToggle.title = dark ? "الثيم النهاري" : "الثيم الليلي";
+      els.themeToggle.title = dark ? "Light mode" : "Dark mode";
     }
 
     function visibleTasks() {
@@ -1017,11 +1163,9 @@
     }
 
     function counterText(remaining) {
-      if (tasks.length === 0) return "ما كاين حتى مهمة";
-      if (remaining === 0) return "كلشي سالا 🎉";
-      if (remaining === 1) return "باقية مهمة وحدة";
-      if (remaining === 2) return "باقيين جوج مهام";
-      return "باقي " + remaining + " مهام";
+      if (tasks.length === 0) return "0/0 done";
+      if (remaining === 0) return "All done 🎉";
+      return remaining + " left";
     }
 
     function syncAddButton() {
@@ -1038,13 +1182,32 @@
 
     function updateFooter() {
       const remaining = remainingCount();
-      els.counter.textContent = counterText(remaining);
-
       const total = tasks.length;
       const done = total - remaining;
-      els.bar.style.width = total ? (done / total) * 100 + "%" : "0%";
+      const ratio = total ? done / total : 0;
+      const percent = Math.round(ratio * 100);
 
+      els.counter.textContent = done + "/" + total + " done";
+      els.ringPercent.textContent = percent + "%";
+      els.ring.setAttribute("aria-label", percent + "% of tasks done");
+
+      const circumference = 2 * Math.PI * 34;
+      els.ringFill.style.strokeDasharray = String(circumference);
+      els.ringFill.style.strokeDashoffset = String(circumference * (1 - ratio));
+
+      els.bar.style.width = percent + "%";
       els.clearDone.disabled = done === 0;
+
+      els.filters.forEach((btn) => {
+        const count =
+          btn.dataset.filter === "all"
+            ? total
+            : btn.dataset.filter === "active"
+            ? remaining
+            : done;
+        const badge = btn.querySelector(".badge");
+        if (badge) badge.textContent = String(count);
+      });
     }
 
     /* ---------------- Rendering ---------------- */
@@ -1061,7 +1224,7 @@
       checkbox.type = "checkbox";
       checkbox.checked = task.done;
       checkbox.dataset.action = "toggle";
-      checkbox.setAttribute("aria-label", "علّم المهمة كمكتملة");
+      checkbox.setAttribute("aria-label", "Mark task as complete");
 
       const box = document.createElement("span");
       box.className = "box";
@@ -1074,6 +1237,7 @@
 
       const text = document.createElement("span");
       text.className = "text";
+      text.dir = "auto";
       text.textContent = task.text;
 
       const date = document.createElement("time");
@@ -1090,14 +1254,14 @@
       edit.type = "button";
       edit.className = "edit";
       edit.dataset.action = "edit";
-      edit.setAttribute("aria-label", "عدّل المهمة");
+      edit.setAttribute("aria-label", "Edit task");
       edit.innerHTML = EDIT_ICON;
 
       const del = document.createElement("button");
       del.type = "button";
       del.className = "del";
       del.dataset.action = "delete";
-      del.setAttribute("aria-label", "امسح المهمة");
+      del.setAttribute("aria-label", "Delete task");
       del.innerHTML = TRASH_ICON;
 
       li.append(label, content, edit, del);
@@ -1114,7 +1278,7 @@
 
       els.empty.hidden = visible.length !== 0;
       els.empty.textContent = query
-        ? 'ما لقيتش شي مهمة فيها "' + query + '"'
+        ? 'No matches for "' + query + '"'
         : EMPTY_MESSAGE[filter];
 
       highlightFilters();
@@ -1174,7 +1338,7 @@
         saveTasks();
         render();
         lastDeleted = { task: removed, index: index };
-        showToast("تمسحات المهمة");
+        showToast("Task deleted");
       }, 170);
     }
 
@@ -1192,8 +1356,9 @@
       input.type = "text";
       input.className = "edit-input";
       input.maxLength = 200;
+      input.dir = "auto";
       input.value = task.text;
-      input.setAttribute("aria-label", "عدّل المهمة");
+      input.setAttribute("aria-label", "Edit task");
 
       text.replaceWith(input);
       input.focus();
@@ -1342,7 +1507,7 @@
 
     els.clearDone.addEventListener("click", () => {
       if (remainingCount() === tasks.length) return;
-      if (!window.confirm("واش متأكد بغيت تمسح كامل المهام المكتملة؟")) return;
+      if (!window.confirm("Delete all completed tasks?")) return;
       tasks = tasks.filter((t) => !t.done);
       saveTasks();
       render();
@@ -1377,6 +1542,11 @@
     /* ---------------- Init ---------------- */
 
     applyTheme(isDarkTheme() ? "dark" : "light");
+    els.todayDate.textContent = new Date().toLocaleDateString("en-US", {
+      weekday: "short",
+      month: "short",
+      day: "numeric",
+    });
     syncAddButton();
     render();
     els.input.focus();
